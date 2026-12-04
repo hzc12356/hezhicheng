@@ -1,7 +1,43 @@
 import re
-text = open("data/02_混合文本.txt", encoding="utf-8").read()
 
-numbers = re.findall(r"[0-9]+(?:\.[0-9]+)?", text)          # 含 1.2 这类小数
-words   = re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", text)
-dates   = re.findall(r"[0-9]{4}(?:-[0-9]{1,2}-[0-9]{1,2}|/[0-9]{1,2}/[0-9]{1,2}|年[0-9]{1,2}月[0-9]{1,2}日)", text)
-times   = re.findall(r"(?<![0-9:])[0-9]{1,2}:[0-9]{2}(?![0-9:])", text)   # 前后加断言防误抓
+def task2():
+    text = """【校园通知】2024-03-05 起，Python 程序设计实验课安排调整如下，请相互转告。
+1. 第 8 次实验（正则表达式）安排在 2024-03-12 与 2024-03-19 两个时段，机房 A305、B207。
+2. 授课教师：李明，联系电话 13812345678；助教：王芳，邮箱 wangfang@campus.edu.cn。
+3. 课程资料见 https://campus.edu.cn/course/1024 ，备用地址 http://mirror.campus.edu.cn/python/re.html 。
+4. 作业提交截止 2024-03-25 23:59，逾期按 80% 计分，补交窗口 3 天。
+5. 实验报告模板 report_template.docx，大小约 1.2 MB，共 12 页。
+6. 参考书《Python Cookbook》第 3 版，ISBN 978-7-111-54321-0，定价 128 元。
+【竞赛通知】2024-04-08 举办 ACM-ICPC 校内选拔赛，报名邮箱 acm@campus.edu.cn，QQ 群 123456789。
+注意：写成 2024/4/8 或 2024年4月8日 的报名表一律退回，请统一使用 2024-04-08 这种写法。
+【讲座】主题 From Regex to Compiler，主讲 Prof. Zhang，时间 2024-05-16 19:00，地点 图书馆 3F 报告厅。
+原定 2024-05-09 的讲座因故顺延，请以本通知为准。
+补考时间 2024-6-1 另行通知，考场安排见群文件。
+【提醒】提交文件名格式 学号_姓名.py，例如 20230012_李明.py；重复提交以最后一次为准，2024-06-01 前均可修改。
+如有疑问请联系助教（wangfang@campus.edu.cn），或到 A305 当面沟通。"""
+
+    # 1.提取数字（整数+小数）
+    num_pattern = r"\d+(?:\.\d+)?"
+    num_list = re.findall(num_pattern, text)
+
+    # 2.提取英文单词，连续大小写英文字母
+    word_pattern = r"[A-Za-z]+"
+    word_list = re.findall(word_pattern, text)
+
+    # 3.提取三种格式日期：2024-03-05 / 2024/4/8 /2024年4月8日
+    date_pattern = r"\d{4}(?:-\d{1,2}-\d{1,2}|/\d{1,2}/\d{1,2}|年\d{1,2}月\d{1,2}日)"
+    date_list = re.findall(date_pattern, text)
+
+    print("=====任务2：提取数字、英文单词、日期=====")
+    print(f"提取数字（共{len(num_list)}个）：")
+    print(num_list)
+    print("-"*70)
+    print(f"提取英文单词（共{len(word_list)}个）：")
+    print(word_list)
+    print("-"*70)
+    print(f"提取日期（共{len(date_list)}个）：")
+    print(date_list)
+
+
+if __name__ == "__main__":
+    task2()
