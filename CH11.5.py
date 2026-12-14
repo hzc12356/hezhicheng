@@ -1,6 +1,6 @@
-# task5_with_demo.py
-filename = "demo.txt"
-with open(filename, "w", encoding="utf-8") as f:
-    f.write("测试 with 自动关闭")
-    print("在 with 块内部：", f.closed)  # False，文件打开中
-print("离开 with 块之后：", f.closed)     # True，自动关闭
+# task5.py
+with open("test.txt", "r", encoding="utf-8") as f:
+    print("在with代码块内，文件关闭状态：", f.closed)
+# 退出缩进块，自动关闭
+print("离开with代码块后，文件关闭状态：", f.closed)
+
