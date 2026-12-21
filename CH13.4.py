@@ -5,8 +5,7 @@ def average(numbers):
     for num in numbers:
         total = total + num
 
-    # 错误：应该除以列表长度，却写成了固定值 2
-    avg = total / 2
+    avg = total / len(numbers)
     return avg
 
 
